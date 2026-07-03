@@ -1,30 +1,40 @@
-import { supabase } from '@/lib/supabase';
 import Link from 'next/link';
+// Importamos el botón interactivo que ya tenías
+import BotonAgregar from '@/components/BotonAgregar';
 
-export default async function Home() {
-  // 1. Traemos los productos de la base de datos
-  const { data: productos, error } = await supabase
-    .from('productos')
-    .select('*');
-
-  if (error) {
-    return <div className="p-10 text-red-500">Error cargando las categorías.</div>;
+// 1. CREAMOS LA LISTA DE VARIANTES MANUALMENTE (Acá manejás los precios y descripciones)
+const variantesTorta = [
+  {
+    id: 'torta-1kg',
+    nombre: 'Torta Argentina - 1 kg',
+    descripcion: 'Rinde aproximadamente 8 a 10 porciones. Ideal para reuniones íntimas y disfrutar en familia.',
+    precio: 15000,
+    imagen_url: '/logo.jpeg',
+    categoria: 'Torta Argentina'
+  },
+  {
+    id: 'torta-2kg',
+    nombre: 'Torta Argentina - 2 kg',
+    descripcion: 'Rinde aproximadamente 18 a 20 porciones. Perfecta para cumpleaños y festejos con amigos.',
+    precio: 28000,
+    imagen_url: '/logo.jpeg',
+    categoria: 'Torta Argentina'
+  },
+  {
+    id: 'torta-3kg',
+    nombre: 'Torta Argentina - 3 kg',
+    descripcion: 'Rinde 30 porciones o más. Pensada para grandes eventos y celebraciones especiales.',
+    precio: 40000,
+    imagen_url: '/logo.jpeg',
+    categoria: 'Torta Argentina'
   }
+];
 
-  // 2. Lógica para agrupar categorías únicas
-  const categoriasMap = new Map();
-  productos?.forEach((producto) => {
-    if (!categoriasMap.has(producto.categoria)) {
-      categoriasMap.set(producto.categoria, producto);
-    }
-  });
-  const categoriasUnicas = Array.from(categoriasMap.values());
-  const imagenPorDefecto = "https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=600&auto=format&fit=crop";
-
+export default function Home() {
   return (
     <main className="min-h-screen bg-[#FDFBF7] text-gray-800 font-sans flex flex-col">
       
-      {/* 1. HERO SECTION */}
+      {/* 1. HERO SECTION (Exactamente igual a tu diseño) */}
       <section className="relative bg-[#FDFBF7] py-16 sm:py-20 overflow-hidden border-b border-[#55121F]/10">
         <div className="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center"></div>
         
@@ -38,7 +48,7 @@ export default async function Home() {
           
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
             <a 
-              href="#categorias" 
+              href="#variantes" 
               className="w-full sm:w-auto inline-block bg-[#55121F] hover:bg-[#3A0C15] text-[#FDFBF7] px-8 py-3.5 rounded-full text-sm font-semibold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 tracking-wide"
             >
               Ver Especialidades
@@ -56,7 +66,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 2. PILARES DE LA MARCA */}
+      {/* 2. PILARES DE LA MARCA (Exactamente igual a tu diseño) */}
       <section className="bg-white py-12 border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-5 grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-gray-100">
           
@@ -93,52 +103,53 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 3. SECCIÓN DE CATEGORÍAS */}
-      <section id="categorias" className="py-20 max-w-5xl mx-auto px-5 w-full">
+      {/* 3. NUEVA SECCIÓN: VARIANTES DE TORTA ARGENTINA (Reemplaza a las categorías) */}
+      <section id="variantes" className="py-20 max-w-5xl mx-auto px-5 w-full">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 mb-3 font-serif">Nuestras Especialidades</h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-3 font-serif">Opciones de Torta Argentina</h2>
           <div className="w-16 h-1 bg-[#55121F] mx-auto rounded-full opacity-80"></div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {categoriasUnicas.map((cat) => (
-            <Link 
-              key={cat.categoria} 
-              href={`/categoria/${cat.categoria}`}
-              className="group block relative overflow-hidden rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200"
+          {variantesTorta.map((variante) => (
+            <div 
+              key={variante.id} 
+              className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 flex flex-col group"
             >
-              <div className="aspect-[16/10] bg-gray-200">
+              <div className="aspect-[16/10] bg-gray-200 overflow-hidden relative">
                 <img 
-                  src={cat.imagen_url || imagenPorDefecto} 
-                  alt={`Ver productos de ${cat.categoria}`} 
-                  className="w-full h-full object-cover group-hover:scale-105 group-hover:brightness-90 transition-all duration-700 ease-out"
+                  src="torta.jpeg" 
+                  alt={variante.nombre} 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out"
                 />
               </div>
               
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-5">
-                <div className="w-full flex justify-between items-center">
-                  <h3 className="text-xl font-serif text-[#FDFBF7] tracking-wide group-hover:-translate-y-1 transition-transform duration-300">
-                    {cat.categoria}
-                  </h3>
-                  <div className="bg-[#55121F] p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-lg">
-                    <svg className="w-4 h-4 text-[#FDFBF7]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </div>
+              <div className="p-5 flex flex-col flex-grow">
+                <h3 className="text-xl font-bold mb-2 text-gray-900 font-serif group-hover:text-[#55121F] transition-colors">
+                  {variante.nombre}
+                </h3>
+                <p className="text-sm text-gray-500 mb-6 flex-grow leading-relaxed font-light">
+                  {variante.descripcion}
+                </p>
+                <div className="flex justify-between items-center mt-auto pt-4 border-t border-gray-50">
+                  <span className="text-2xl font-black text-gray-900">
+                    ${variante.precio.toLocaleString('es-AR')}
+                  </span>
+                  {/* Botón que manda el producto al carrito de Zustand */}
+                  <BotonAgregar producto={variante} />
                 </div>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* 4. HISTORIA / MINI SOBRE MÍ (Con el logo integrado) */}
+      {/* 4. HISTORIA / MINI SOBRE MÍ (Exactamente igual a tu diseño) */}
       <section className="bg-white py-20 border-t border-gray-100 flex-grow">
         <div className="max-w-6xl mx-auto px-5 flex flex-col md:flex-row items-center gap-12 md:gap-20">
           
           {/* Contenedor del Logo */}
           <div className="w-full md:w-1/2 flex justify-center">
-            {/* Como el logo es cuadrado, aspect-square lo calza perfecto sin estirarlo */}
             <div className="relative aspect-square w-full max-w-[400px] overflow-hidden rounded-[2rem] shadow-xl bg-[#55121F]">
               <img 
                 src="/logo.jpeg" 
@@ -176,7 +187,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 5. FOOTER */}
+      {/* 5. FOOTER (Exactamente igual a tu diseño) */}
       <footer className="bg-[#2A0910] text-[#FDFBF7]/70 py-8 border-t border-[#55121F] text-xs font-light">
         <div className="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p>&copy; {new Date().getFullYear()} Pastelería Boutique. Todos los derechos reservados.</p>

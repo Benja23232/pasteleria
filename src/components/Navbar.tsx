@@ -7,24 +7,24 @@ export default function Navbar() {
   const totalItems = useCartStore((state) => state.totalItems());
 
   return (
-    // Fondo bordó oscuro con un poco de transparencia para mantener el efecto moderno
     <nav className="bg-[#55121F]/95 backdrop-blur-md sticky top-0 z-50 border-b border-[#3b0b14] shadow-md">
       <div className="max-w-7xl mx-auto px-5 h-20 flex items-center justify-between">
         
-        {/* Logo de texto - Si más adelante querés poner la imagen del logo acá, se puede */}
+        {/* Logo */}
         <Link href="/" className="text-3xl font-serif text-[#FDFBF7] tracking-wider hover:opacity-80 transition-opacity">
           Pastelería<span className="text-white/50">.</span>
         </Link>
 
         <div className="flex items-center gap-8 md:gap-10">
           
-          {/* Enlaces */}
+          {/* Enlaces Corregidos */}
           <div className="hidden md:flex gap-8 text-lg font-medium tracking-wide text-[#FDFBF7]/80">
             <Link href="/" className="hover:text-[#FDFBF7] transition-colors">
               Inicio
             </Link>
-            <Link href="/productos" className="hover:text-[#FDFBF7] transition-colors">
-              Tienda
+            {/* Ahora te lleva directo a las opciones de la torta en la misma página */}
+            <Link href="/#variantes" className="hover:text-[#FDFBF7] transition-colors">
+              Tamaños
             </Link>
             <Link href="/sobre-mi" className="hover:text-[#FDFBF7] transition-colors">
               Sobre mí
