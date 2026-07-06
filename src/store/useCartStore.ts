@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-// Definimos qué forma tiene un producto
 interface Producto {
   id: string;
   nombre: string;
@@ -14,6 +13,7 @@ interface CartState {
   cart: Producto[];
   addToCart: (producto: Producto) => void;
   removeFromCart: (id: string) => void;
+  clearCart: () => void; // <-- 1. Agregamos la función al "molde"
   totalItems: () => number;
 }
 
@@ -23,18 +23,14 @@ export const useCartStore = create<CartState>()(
       cart: [],
       
       addToCart: (producto) => set((state) => {
-        // Nos fijamos si la torta ya está en el carrito
         const existe = state.cart.find((p) => p.id === producto.id);
-        
         if (existe) {
-          // Si ya está, le sumamos 1 a la cantidad
           return {
             cart: state.cart.map((p) =>
               p.id === producto.id ? { ...p, cantidad: (p.cantidad || 1) + 1 } : p
             ),
           };
         }
-        // Si no está, la agregamos con cantidad 1
         return { cart: [...state.cart, { ...producto, cantidad: 1 }] };
       }),
 
@@ -42,12 +38,15 @@ export const useCartStore = create<CartState>()(
         cart: state.cart.filter((p) => p.id !== id),
       })),
 
+      // <-- 2. Creamos la función que resetea el carrito dejándolo vacío
+      clearCart: () => set({ cart: [] }), 
+
       totalItems: () => {
         return get().cart.reduce((total, item) => total + (item.cantidad || 1), 0);
       },
     }),
     {
-      name: 'torta-argentina-storage', // Nombre del archivo invisible que se guarda en el navegador
+      name: 'torta-argentina-storage',
     }
   )
 );
