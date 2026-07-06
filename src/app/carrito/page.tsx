@@ -56,7 +56,7 @@ export default function CarritoPage() {
   };
 
   const enviarWhatsApp = () => {
-    const numeroWhatsApp = "5491112345678"; // ACORDATE DE CAMBIAR ESTO POR EL DE ELLA
+    const numeroWhatsApp = "5492392400685"; // ACORDATE DE CAMBIAR ESTO POR EL DE ELLA
 
     let mensaje = "¡Hola! Quiero encargar la Auténtica Torta Argentina:%0A%0A";
 
